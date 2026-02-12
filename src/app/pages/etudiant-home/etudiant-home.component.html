@@ -1,0 +1,92 @@
+<div class="container py-4">
+
+  <div *ngIf="loading" class="alert alert-info">
+    Chargement du dashboard...
+  </div>
+
+  <div *ngIf="errorMsg" class="alert alert-danger">
+    {{ errorMsg }}
+  </div>
+
+  <ng-container *ngIf="dashboard && !loading">
+
+    <h3 class="mb-3">Bonjour {{ dashboard.nomComplet }} 👋</h3>
+
+    <!-- Alerte -->
+   <div *ngIf="dashboard?.alerteNiveau !== 'OK' && (dashboard?.modulesARisque?.length ?? 0) > 0"
+     class="small text-muted mt-1">
+  Modules concernés :
+  <span *ngFor="let m of dashboard!.modulesARisque; let last = last">
+    {{ m.matiere }} ({{ m.absences }}/{{ m.absencesAutorisees }})<span *ngIf="!last">, </span>
+  </span>
+</div>
+
+
+
+    <!-- Cards indicateurs -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <div class="text-muted">Total absences enregistrées</div>
+            <div class="fs-2 fw-bold">{{ dashboard.totalAbsences }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <div class="text-muted">Taux d'absence global</div>
+            <div class="fs-2 fw-bold">{{ dashboard.tauxAbsence }}%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modules à risque -->
+    <div class="card shadow-sm mt-3" *ngIf="dashboard?.modulesARisque?.length">
+  <div class="card-body">
+    <h5 class="mb-3">Modules à risque</h5>
+
+    <ul class="list-group">
+      <li class="list-group-item d-flex justify-content-between align-items-center"
+          *ngFor="let m of dashboard!.modulesARisque">
+        <div>
+          <strong>{{ m.matiere }}</strong>
+          <div class="text-muted small">
+            Absences : {{ m.absences }} / Limite : {{ m.absencesAutorisees }}
+          </div>
+        </div>
+
+        <span class="badge bg-danger">Risque</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="alert alert-success mt-3" *ngIf="dashboard && dashboard.modulesARisque.length === 0">
+  Aucun module à risque ✅
+</div>
+
+    
+
+    <!-- Chart -->
+    <div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Résumé Présence vs Absence</h5>
+
+    <!-- ✅ taille obligatoire -->
+    <div style="width: 380px; height: 260px;">
+      <canvas #presenceChart></canvas>
+    </div>
+  </div>
+</div><br>
+<a class="btn btn-outline-primary mb-3" routerLink="/etudiant/absences">
+  Voir mes absences
+</a>
+
+
+
+  </ng-container>
+</div>

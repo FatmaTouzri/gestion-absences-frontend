@@ -1,0 +1,66 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="m-0">Espace Professeur</h2>
+      <div class="text-muted">
+        Bonjour {{ dashboard?.prenom }} {{ dashboard?.nom }}
+      </div>
+    </div>
+
+    <div class="text-end">
+      <div class="small text-muted">Date</div>
+      <div class="fw-semibold">{{ dashboard?.dateJour }}</div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <div class="card p-3 h-100 shadow-sm">
+        <h5 class="mb-2">Planning</h5>
+        <p class="text-muted mb-3">Consulter toutes vos séances et commencer l’appel.</p>
+        <a class="btn btn-primary w-100" routerLink="/professeur/planning">
+          Voir mon planning
+        </a>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-3 h-100 shadow-sm">
+        <h5 class="mb-2">Statistiques</h5>
+        <p class="text-muted mb-3">Taux d’absence par classe et par étudiant.</p>
+        <a class="btn btn-outline-primary w-100" routerLink="/professeur/statistiques">
+          Ouvrir les statistiques
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Séances du jour -->
+  <div class="card p-3 shadow-sm">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="m-0">Mes séances du jour</h5>
+      
+    </div>
+
+    <div *ngIf="!dashboard?.seancesDuJour?.length" class="text-muted">
+      Aucune séance aujourd’hui.
+    </div>
+
+  <div class="list-group" *ngIf="dashboard?.seancesDuJour as seances">
+  <div class="list-group-item" *ngFor="let s of seances">
+    <div class="d-flex justify-content-between">
+      <div>
+        <div class="fw-semibold">{{ s.nomClasse }} — {{ s.nomMatiere }}</div>
+        <div class="text-muted small">{{ s.heureDebut }} - {{ s.heureFin }}</div>
+      </div>
+      <a class="btn btn-sm btn-success"
+         [routerLink]="['/professeur/appel', s.seanceId]">
+        Faire l’appel
+      </a>
+    </div>
+  </div>
+</div>
+
+</div>

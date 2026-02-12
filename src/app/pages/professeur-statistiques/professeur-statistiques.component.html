@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Statistiques</h2>
+    <a class="btn btn-outline-secondary" routerLink="/professeur">Retour</a>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-6">
+        <label class="form-label">Classe</label>
+        <select class="form-select" [(ngModel)]="classeId">
+          <option [ngValue]="null">-- Choisir une classe --</option>
+          <option *ngFor="let c of classes" [ngValue]="c.id">
+            {{ c.nomClasse }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <button class="btn btn-primary w-100" (click)="chargerStats()" [disabled]="loading">
+          {{ loading ? 'Chargement...' : 'Afficher' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+  <ng-container *ngIf="stats">
+    <div class="card p-3 mb-3">
+      <h5>Résultat global</h5>
+      <div>
+        <strong>Classe :</strong> {{ stats.nomClasse }}
+      </div>
+      <div>
+        <strong>Taux d’absence de la classe :</strong> {{ stats.tauxAbsenceClasse | number:'1.0-2' }} %
+      </div>
+      
+    </div>
+
+    <div class="card p-3 mb-3">
+      <h5>Absences par étudiant</h5>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Séances passées</th>
+              <th>Absences</th>
+              <th>Taux (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let e of stats.etudiants">
+              <td>{{ e.nom }} {{ e.prenom }}</td>
+              <td>{{ e.totalSeances }}</td>
+              <td>{{ e.absences }}</td>
+              <td>{{ e.tauxAbsence | number:'1.0-2' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+  </ng-container>
+</div>

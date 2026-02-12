@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="m-0">Mon planning</h2>
+    <a class="btn btn-outline-secondary" routerLink="/professeur">Retour</a>
+  </div>
+
+  <div class="card p-3 mb-3 shadow-sm">
+    <div class="row g-3 align-items-end">
+
+      <div class="col-md-4">
+        <label class="form-label">Filtre (classe ou matière)</label>
+        <input class="form-control" [(ngModel)]="filtreTexte" placeholder="Ex: L1DSI1, UML..." />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Date début</label>
+        <input class="form-control" type="date" [(ngModel)]="dateDebut" />
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Date fin</label>
+        <input class="form-control" type="date" [(ngModel)]="dateFin" />
+      </div>
+
+      <div class="col-md-2 d-flex gap-2">
+        <button class="btn btn-primary w-100" (click)="rechercher()" [disabled]="loading">
+          Rechercher
+        </button>
+        <button class="btn btn-outline-secondary w-100" (click)="resetFiltres()" [disabled]="loading">
+          Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="alert alert-info">Chargement...</div>
+  <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+  <div *ngIf="!loading && !errorMsg" class="card p-3 shadow-sm">
+    <div *ngIf="seancesFiltrees.length === 0" class="alert alert-warning m-0">
+      Aucune séance trouvée.
+    </div>
+
+    <div *ngIf="seancesFiltrees.length > 0" class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Date</th>
+            <th>Heure</th>
+            <th>Classe</th>
+            <th>Matière</th>
+            <th style="width: 160px;">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let s of seancesFiltrees">
+            <td>{{ s.date }}</td>
+            <td>{{ s.heureDebut }} - {{ s.heureFin }}</td>
+            <td>{{ s.nomClasse }}</td>
+            <td>{{ s.nomMatiere }}</td>
+            <td>
+              <a class="btn btn-primary btn-sm" [routerLink]="['/professeur/appel', s.seanceId]">
+                Faire l’appel
+              </a>
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>

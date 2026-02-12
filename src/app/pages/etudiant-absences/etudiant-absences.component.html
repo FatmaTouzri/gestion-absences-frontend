@@ -1,0 +1,120 @@
+<div class="container py-4">
+
+  <!-- Header pro : titre à gauche / bouton à droite -->
+  <div class="d-flex align-items-start justify-content-between mb-3">
+    <div>
+      <h3 class="mb-1">Mes absences</h3>
+      <div class="text-muted small">
+        Filtre par année universitaire et consulte le détail par matière
+      </div>
+    </div>
+
+    <a class="btn btn-outline-secondary" routerLink="/etudiant">
+      ← Retour
+    </a>
+  </div>
+
+  <!-- Filtre -->
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+
+        <div class="col-md-4">
+          <label class="form-label">Année universitaire</label>
+          <select class="form-select" [(ngModel)]="annee">
+            <option value="">-- Choisir --</option>
+            <option value="2025/2026">2025/2026</option>
+            <option value="2024/2025">2024/2025</option>
+          </select>
+        </div>
+
+        <div class="col-md-5">
+          <label class="form-label">Matière (optionnel)</label>
+          <input
+            class="form-control"
+            [(ngModel)]="matiereFiltre"
+            placeholder="ex: Java, Web..."
+          />
+        </div>
+
+        <div class="col-md-3">
+          <button
+            class="btn btn-primary w-100"
+            (click)="rechercher()"
+            [disabled]="loading"
+          >
+            {{ loading ? 'Recherche...' : 'Rechercher' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Message avant sélection -->
+  <div *ngIf="!annee && modules.length === 0 && !loading" class="alert alert-info">
+    Sélectionnez une année universitaire puis cliquez sur <strong>Rechercher</strong>.
+  </div>
+
+  <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+  <!-- Tableau -->
+  <div *ngIf="modules.length > 0" class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="mb-3">Suivi des absences par module</h5>
+
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Année</th>
+              <th>Filière</th>
+              <th>Niveau</th>
+              <th>Classe</th>
+              <th>Module</th>
+              <th class="text-center">Séances prévues</th>
+              <th class="text-center">Abs. autorisées</th>
+              <th class="text-center">Abs. passées</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let m of modulesFiltres">
+              <td>{{ m.anneeUniversitaire }}</td>
+              <td>{{ m.filiere }}</td>
+              <td>{{ m.niveau }}</td>
+              <td>{{ m.classe }}</td>
+              <td class="fw-semibold">{{ m.matiere }}</td>
+
+              <td class="text-center">{{ m.totalSeancesPrevues }}</td>
+              <td class="text-center">{{ m.absencesAutorisees }}</td>
+              <td class="text-center">{{ m.absencesPassees }}</td>
+
+              <td class="text-center">
+                <a
+                  class="btn btn-sm btn-primary"
+                  [routerLink]="['/etudiant/absences/detail']"
+                  [queryParams]="{ matiereId: m.matiereId, annee: annee }"
+                  [class.disabled]="!m.matiereId"
+                  [attr.aria-disabled]="!m.matiereId"
+                >
+                  Détail
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="modulesFiltres.length === 0" class="text-muted">
+        Aucun résultat pour ce filtre matière.
+      </div>
+
+      <div class="text-muted small mt-2" *ngIf="hasMissingMatiereId">
+        ⚠️ Le bouton “Détail” est désactivé car <code>matiereId</code> n’est pas envoyé par le backend.
+      </div>
+    </div>
+  </div>
+
+</div>

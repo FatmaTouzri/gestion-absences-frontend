@@ -1,0 +1,41 @@
+<div class="container py-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="mb-0">Détail des absences</h3>
+    <a class="btn btn-outline-secondary" routerLink="/etudiant/absences">Retour</a>
+  </div>
+
+  <div *ngIf="loading" class="alert alert-info">Chargement...</div>
+  <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+  <div *ngIf="!loading && !errorMsg">
+    <div *ngIf="seances.length === 0" class="alert alert-success">
+      Aucune absence sur ce module ✅
+    </div>
+
+    <div *ngIf="seances.length > 0" class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="mb-3">Séances où vous étiez absent</h5>
+
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Heure début</th>
+                <th>Heure fin</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of seances">
+                <td>{{ s.dateSeance }}</td>
+                <td>{{ s.heureDebut }}</td>
+                <td>{{ s.heureFin }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
